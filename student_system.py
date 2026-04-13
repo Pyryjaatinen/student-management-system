@@ -95,3 +95,71 @@ def päivitä_arvosana():
             t.write(str(o) + "\n")
 
 #
+#opiskelijan poisto
+
+def poista_opiskelija():
+    numero = input("Anna poistettavan opiskelijanumero: ")
+    opiskelijat = lue_opiskelijat_tiedostosta()
+
+    uusi_lista = []             # uusi lista on lista, johon tulee ne mitkä jäävät jäljelle 
+    poistettu = False           
+
+    for o in opiskelijat:       #käydään opiskelijat läpi
+        if o.get("opiskelijanumero") == numero:       #jos opsiskelijanumero täsmää sitä ei lisätä uuteen listaan
+            poistettu = True        #tällä merkitään että poistaminen onnistui
+        else:
+            uusi_lista.append(o)        #muut opiskelijat säilytetään
+
+    if not poistettu:
+        print("Opiskelijaa ei löytynyt.")   
+        return              #jos opiskelijaa ei löytynyt ollenkaan palataan päävalikkoon return
+
+    with open("opiskelijat.txt", "w", encoding="utf-8") as t:       #lopuksi kirjoitetaan uusi lista tiedostoon
+        for o in uusi_lista:
+            t.write(str(o) + "\n")
+
+    print("Opiskelija poistettu.")
+
+
+#päävalikko / Main
+
+def main():                 #päävalikko on pysyy päällä kunnes käyttäjä valitsee lopeta.
+    while True:
+        print("\n=== Student Management System ===")
+        print("1. Lisää opiskelija")
+        print("2. Näytä kaikki")
+        print("3. Hae opiskelija")
+        print("4. Päivitä arvosana")
+        print("5. Poista opiskelija")
+        print("6. Lopeta")
+
+        valinta = input("Valinta: ")    #käyttäjä valitsee valikosta numerolla haluamansa komennon
+
+        if valinta == "1":
+            opiskelija = kerää_opiskelija_tiedot()
+            print("Tallennetaan...")
+            tallenna_tiedot_tiedostoon(opiskelija)
+            print("Tallennettu.")
+
+        elif valinta == "2":
+            näytä_kaikki_opiskelijat()
+
+        elif valinta == "3":
+            hae_opiskelija()
+
+        elif valinta == "4":
+            päivitä_arvosana()
+
+        elif valinta == "5":
+            poista_opiskelija()
+
+        elif valinta == "6":
+            print("Lopeta")
+            break
+
+        else:
+            print("virheellinen valinta.")
+
+
+if __name__ == "__main__":
+    main()
